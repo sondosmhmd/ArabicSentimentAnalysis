@@ -1,0 +1,4 @@
+,Accuracy,Accuracy,Macro_F1,Macro_F1
+Embedding,FastText,Word2Vec,FastText,Word2Vec
+Model,,,,
+LSTM,0.6035,0.5987,0.6109,0.6086
