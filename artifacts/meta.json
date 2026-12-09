@@ -1,0 +1,1 @@
+{"MAX_LEN": 34, "PAD": "<pad>", "UNK": "<unk>", "PAD_IDX": 0, "UNK_IDX": 1, "emb_name": "Word2Vec"}
