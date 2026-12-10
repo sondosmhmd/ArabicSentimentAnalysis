@@ -23,7 +23,6 @@ Embedding (trainable) -> Spatial Dropout 0.2 -> BiLSTM (256 units per direction,
 
 Training: RMSprop (lr 0.001, rho 0.9), batch size 64, 20 epochs, cross-entropy loss, seed 42. The epoch with the best validation accuracy is kept.
 
-![Block diagrams](block_diagrams_comparison.png)
 
 Differences from the paper: Arabic data and 7 classes, different embeddings (the paper's are Indonesian), sequence length 34 instead of 64, a single stratified train/validation/test split instead of 10-fold cross-validation, emojis and hashtags removed, PyTorch instead of Keras. These are explained in the report.
 
@@ -34,6 +33,14 @@ Differences from the paper: Arabic data and 7 classes, different embeddings (the
 - **File:** `Emotional-Tone-Dataset.xlsx` (columns `ID`, `TWEET`, `LABEL`). The report links the original CSV on GitHub; make sure the link and file type here are consistent.
 - After removing the "none" class, empty texts, duplicates and conflicting labels: **8,367 tweets, 7 classes** (anger, joy, sadness, love, fear, surprise, sympathy).
 - Split (stratified, seed 42): **5,856 train / 1,255 validation / 1,256 test**.
+
+## Embeddings
+- For FastText https://dl.fbaipublicfiles.com/fasttext/vectors-crawl/cc.ar.300.vec.gz
+- For word2vec (AraVec)
+  https://github.com/bakrianoo/aravec
+  AraVec 2.0 
+  Twitter-Skipgram 300d
+
 
 ## Results
 
