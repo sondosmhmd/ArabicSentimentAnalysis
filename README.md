@@ -72,8 +72,15 @@ Figures (training curves, confusion matrices) are saved in `artifacts/`.
 ├── FinalProjectNN.ipynb            # full pipeline: data, preprocessing, models, training, evaluation
 ├── app.py                          # Streamlit demo app (GRU 512 + AraVec)
 ├── Emotional-Tone-Dataset.xlsx     # dataset
-├── block_diagrams_comparison.png   # paper vs. our model
-├── make_block_diagrams.py          # script that draws the figure
+├── cc.ar.300.vec                   # FastText Embeddings
+├── aravec/                         # Word2Vec Embeddings
+       tweets_sg_300
+       tweets_sg_300.trainables.syn1neg.npy
+       tweets_sg_300.wv.vectors.npy
+├── Deliverables/                    
+        Report.pdf
+        Presentation.pptx
+        block_diagrams_comparison.png
 ├── artifacts/                      # figures, result tables, demo model files
 ├── requirements.txt
 └── README.md
