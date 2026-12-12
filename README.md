@@ -6,7 +6,7 @@ Deep Learning course project. We re-implement the model of
 
 and apply it to a different dataset of the same task: emotion classification of **Arabic tweets** (7 classes) instead of Indonesian tweets (5 classes).
 
-**Team:** 12 | **Faculty Capital University - Computer science and artificial intelligence / course:** Neural Networks and deeplearning
+**Team:** 12 | **Faculty Capital University - Computer science and artificial intelligence / course:** Neural Networks and Deep Learning
 
 ---
 
