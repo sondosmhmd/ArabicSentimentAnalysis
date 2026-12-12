@@ -93,8 +93,8 @@ Large files are **not** in the repository (see below): `cc.ar.300.vec` and the `
 **1. Install**
 
 ```bash
-git clone [FILL: repository URL]
-cd [FILL: repository name]
+git clone https://github.com/sondosmhmd/ArabicSentimentAnalysis
+cd ArabicSentimentAnalysis
 python -m venv venv
 # Windows: venv\Scripts\activate      Linux/Mac: source venv/bin/activate
 pip install -r requirements.txt
