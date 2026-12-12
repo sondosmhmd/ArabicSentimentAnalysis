@@ -6,7 +6,7 @@ Deep Learning course project. We re-implement the model of
 
 and apply it to a different dataset of the same task: emotion classification of **Arabic tweets** (7 classes) instead of Indonesian tweets (5 classes).
 
-**Team:** [FILL: team number] | **Faculty / course:** [FILL]
+**Team:** 12 | **Faculty Capital University - Computer science and artificial intelligence / course:** Neural Networks and deeplearning
 
 ---
 
@@ -28,8 +28,8 @@ Differences from the paper: Arabic data and 7 classes, different embeddings (the
 
 ## Dataset
 
-- **Name / source:** [FILL: dataset name and authors]
-- **Link:** [FILL: URL]
+- **Name / source:** Emotional-Tone-Dataset
+- **Link:** https://github.com/amrmalkhatib/Emotional-Tone/blob/master/Emotional-Tone-Dataset.csv
 - **File:** `Emotional-Tone-Dataset.xlsx` (columns `ID`, `TWEET`, `LABEL`). The report links the original CSV on GitHub; make sure the link and file type here are consistent.
 - After removing the "none" class, empty texts, duplicates and conflicting labels: **8,367 tweets, 7 classes** (anger, joy, sadness, love, fear, surprise, sympathy).
 - Split (stratified, seed 42): **5,856 train / 1,255 validation / 1,256 test**.
