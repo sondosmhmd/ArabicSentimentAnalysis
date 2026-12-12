@@ -302,6 +302,65 @@ def predict(model, text, vocab, le, max_len, pad_idx, unk_idx, device, top_k=7):
 
 # ---------------- UI ----------------
 st.set_page_config(page_title="Arabic Emotion Classifier", page_icon=None)
+
+# ---------------- Pastel colors ----------------
+st.markdown(
+    """
+    <style>
+    .stApp { background: #FBF7FF; color: #4A4458; }
+    header[data-testid="stHeader"] { background: #FBF7FF; }
+    .stApp h1, .stApp h2, .stApp h3, .stApp h4,
+    .stApp p, .stApp label { color: #4A4458; }
+    .stApp h1 { color: #6F5A96; }
+
+    /* Example buttons (lavender) */
+    .stApp .stButton button {
+        background: #E6DBFA; border: 1px solid #CDBBF0; color: #4A4458;
+    }
+    .stApp .stButton button:hover {
+        background: #D9C9F7; border-color: #B7A0E6; color: #4A4458;
+    }
+
+    /* Predict button (pink) */
+    .stApp .stButton button[kind="primary"],
+    .stApp .stButton button[data-testid="stBaseButton-primary"] {
+        background: #FFCFE0; border-color: #F5ADC8;
+    }
+    .stApp .stButton button[kind="primary"]:hover,
+    .stApp .stButton button[data-testid="stBaseButton-primary"]:hover {
+        background: #FFBDD4; border-color: #EC93B5;
+    }
+    .stApp .stButton button:focus-visible { outline: 3px solid #8F76C4; }
+
+    /* Text box (soft blue border) */
+    .stApp [data-baseweb="textarea"],
+    .stApp [data-baseweb="base-input"] {
+        background: #FFFFFF; border-color: #BFDCF5;
+    }
+    .stApp textarea {
+        background: #FFFFFF; color: #4A4458; caret-color: #4A4458;
+    }
+    .stApp [data-baseweb="textarea"]:focus-within { border-color: #7FB4E3; }
+
+    /* Success (mint), warning (butter), error (rose) messages */
+    .stApp [data-testid="stAlert"] > div { background: transparent; }
+    .stApp [data-testid="stAlert"] { border-radius: 0.5rem; background: #FFF1C9; }
+    .stApp [data-testid="stAlert"]:has([data-testid*="Success"]) { background: #D5F2E3; }
+    .stApp [data-testid="stAlert"]:has([data-testid*="Error"]) { background: #FFD9D9; }
+
+    /* Probability bars */
+    .stApp [data-testid="stProgress"] [role="progressbar"] > div > div {
+        background: #E9E3F5;
+    }
+    .stApp [data-testid="stProgress"] [role="progressbar"] > div > div > div {
+        background: #B9A3E8;
+    }
+
+    .stApp hr { border-color: #E3D7F5; }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 st.title("Arabic Emotion Classifier")
 # st.caption(
 #     "BiRNN / GRU 512 + AraVec Twitter Word2Vec (300d) - "
