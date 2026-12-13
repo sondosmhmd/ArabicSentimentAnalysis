@@ -1,12 +1,12 @@
-# Emotion Classification of Arabic Tweets using Bidirectional LSTM
+# Emotion Classification of Arabic Tweets 
 
 Deep Learning course project. We re-implement the model of
 
 > Glenn, A., LaCasse, P., Cox, B. (2023). *Emotion classification of Indonesian Tweets using Bidirectional LSTM.* Neural Computing and Applications, 35, 9567-9578. https://doi.org/10.1007/s00521-022-08186-1
 
-and apply it to a different dataset of the same task: emotion classification of **Arabic tweets** (7 classes) instead of Indonesian tweets (5 classes).
+and apply it to a different dataset of the same task: emotion classification of Arabic tweets (7 classes) instead of Indonesian tweets (5 classes).
 
-**Team:** [FILL: team number] | **Faculty / course:** [FILL]
+**Team:** 12 | **Faculty:** Computer science and artificial intelligence | course:** Neural Networks and Deep Learning
 
 ---
 
@@ -23,14 +23,12 @@ Embedding (trainable) -> Spatial Dropout 0.2 -> BiLSTM (256 units per direction,
 
 Training: RMSprop (lr 0.001, rho 0.9), batch size 64, 20 epochs, cross-entropy loss, seed 42. The epoch with the best validation accuracy is kept.
 
-![Block diagrams](block_diagrams_comparison.png)
-
 Differences from the paper: Arabic data and 7 classes, different embeddings (the paper's are Indonesian), sequence length 34 instead of 64, a single stratified train/validation/test split instead of 10-fold cross-validation, emojis and hashtags removed, PyTorch instead of Keras. These are explained in the report.
 
 ## Dataset
 
-- **Name / source:** [FILL: dataset name and authors]
-- **Link:** [FILL: URL]
+- **Name:** Emotional-Tone-Dataset
+- **Link:** https://github.com/amrmalkhatib/Emotional-Tone/blob/master/Emotional-Tone-Dataset.csv
 - **File:** `Emotional-Tone-Dataset.xlsx` (columns `ID`, `TWEET`, `LABEL`). The report links the original CSV on GitHub; make sure the link and file type here are consistent.
 - After removing the "none" class, empty texts, duplicates and conflicting labels: **8,367 tweets, 7 classes** (anger, joy, sadness, love, fear, surprise, sympathy).
 - Split (stratified, seed 42): **5,856 train / 1,255 validation / 1,256 test**.
@@ -62,25 +60,32 @@ Figures (training curves, confusion matrices) are saved in `artifacts/`.
 
 ```
 .
-├── FinalProjectNN.ipynb            # full pipeline: data, preprocessing, models, training, evaluation
-├── app.py                          # Streamlit demo app (GRU 512 + AraVec)
-├── Emotional-Tone-Dataset.xlsx     # dataset
-├── block_diagrams_comparison.png   # paper vs. our model
-├── make_block_diagrams.py          # script that draws the figure
-├── artifacts/                      # figures, result tables, demo model files
+├── FinalProjectNN.ipynb            # full pipeline 
+├── app.py                          # Streamlit demo app 
+├── Emotional-Tone-Dataset.xlsx     # dataset      
+├── artifacts/                      # figures, result tables
+├── aravec/                         # Arabic vector (Word2Vec)
+      tweets_sg_300
+      tweets_sg_300.trainables.syn1neg.npy
+      tweets_sg_300.wv.vectors.npy
+├── cc.ar.300.vec                   # FastText embeddings
+├── deliverables/                   
+      Paper Summary.pdf
+      Report.pdf
+      Arabic Sentiment Analysis.pptx
 ├── requirements.txt
 └── README.md
 ```
 
-Large files are **not** in the repository (see below): `cc.ar.300.vec` and the `aravec/` folder.
+Large files are **not** in the repository : `cc.ar.300.vec` and the `aravec/` folder but the structured is as mentioned in the repo structure.
 
 ## How to run
 
 **1. Install**
 
 ```bash
-git clone [FILL: repository URL]
-cd [FILL: repository name]
+git clone https://github.com/sondosmhmd/ArabicSentimentAnalysis
+cd ArabicSentimentAnalysis
 python -m venv venv
 # Windows: venv\Scripts\activate      Linux/Mac: source venv/bin/activate
 pip install -r requirements.txt
@@ -112,13 +117,4 @@ The app is a Streamlit page. It loads `best_model.pt`, `vocab.pkl`, `label_encod
 The demo serves the model with the best validation accuracy, **GRU 512 + Word2Vec (AraVec)**, 72.35% on the validation set. It is not the BiLSTM + FastText model reported in the Results table, which is our implementation of the paper's main model. Type an Arabic tweet to get the predicted emotion and the probability of each class.
 
 
-
-## References
-
-- Glenn, LaCasse, Cox (2023), the paper re-implemented here (link above).
-- Saputri, Mahendra, Adriani (2018). *Emotion Classification on Indonesian Twitter Dataset.* IALP 2018.
-- Grave et al. (2018). *Learning Word Vectors for 157 Languages* (FastText `cc.ar.300`).
-- Soliman, Eissa, El-Beltagy (2017). *AraVec: A set of Arabic Word Embedding Models for use in Arabic NLP.*
-- Semeniuta, Severyn, Barth (2016). *Recurrent Dropout without Memory Loss.*
-
-Libraries: PyTorch, scikit-learn, gensim, NLTK, pandas, matplotlib.
+Libraries used: PyTorch, scikit-learn, gensim, NLTK, pandas, matplotlib.
